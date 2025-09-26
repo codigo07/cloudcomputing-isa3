@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Goa Tourism Sustainability</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f9fa;
+      color: #284757;
+    }
+
+    header {
+      background: url('https://images.unsplash.com/photo-1601597111191-70843f0b7c06?auto=format&fit=crop&w=1500&q=80') no-repeat center center;
+      background-size: cover;
+      color: rgb(88, 189, 244);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 0;
+    }
+
+    .logo, nav {
+      z-index: 1;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      width: 40px;
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .slider {
+      width: 100%;
+      height: 300px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slides {
+      display: flex;
+      width: 300%;
+      height: 100%;
+      animation: slide 12s infinite;
+    }
+
+    .slides img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes slide {
+      0%   { transform: translateX(0%); }
+      33%  { transform: translateX(-100%); }
+      66%  { transform: translateX(-200%); }
+      100% { transform: translateX(0%); }
+    }
+
+    .section {
+      display: none;
+      padding: 2rem;
+    }
+
+    .active {
+      display: block;
+    }
+
+    .hero {
+      background: #a8e7e3;
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      color: #004d40;
+      text-align: center;
+    }
+
+    .problems-list, .case-studies {
+      list-style: none;
+      padding: 0;
+      max-width: 800px;
+      margin: 1rem auto;
+    }
+
+    .problems-list li, .case-studies li {
+      background: #dc9999;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      border-left: 5px solid #00796b;
+    }
+
+    form {
+      max-width: 500px;
+      margin: 2rem auto;
+      display: flex;
+      flex-direction: column;
+      background: #e79696;
+      padding: 1.5rem;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 8px;
+    }
+
+    form label {
+      margin-bottom: 1rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid #394a6b;
+      border-radius: 4px;
+    }
+
+    button {
+      background: #00796b;
+      color: white;
+      padding: 0.7rem;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      border-radius: 4px;
+    }
+
+    #responseMsg {
+      text-align: center;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+
+    footer {
+      background: url('https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1500&q=80') no-repeat center center;
+      background-size: cover;
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem 1rem;
+      position: relative;
+    }
+
+    footer::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 0;
+    }
+
+    footer p, .social-icons {
+      position: relative;
+      z-index: 1;
+    }
+
+    .social-icons {
+      margin-top: 1rem;
+    }
+
+    .social-icons a {
+      color: rgb(217, 132, 132);
+      margin: 0 10px;
+      font-size: 1.4rem;
+      text-decoration: none;
+    }
+
+    .social-icons a:hover {
+      color: #00e676;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        text-align: center;
+        margin-top: 1rem;
+      }
+
+      nav a {
+        display: block;
+        margin: 0.5rem 0;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .logo {
+        margin-bottom: 0.5rem;
+      }
+
+      .slider {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="footer.jpg" alt="Logo">
+      <h1 style="margin: 0; font-size: 1.4rem;">Goa Green</h1>
+    </div>
+    <nav>
+      <a onclick="showSection('home')">Home</a>
+      <a onclick="showSection('problems')">Problems</a>
+      <a onclick="showSection('caseStudies')">Case Studies</a>
+      <a onclick="showSection('contact')">Contact</a>
+    </nav>
+  </header>
+
+  <div class="slider">
+  <div class="slides" id="slides">
+   <img src="image1.jpg" alt="Beach">
+      <img src="image2.jpg" alt="Nature">
+      <img src="image3.jpg" alt="Sunset">
+
+  </div>
+  <button class="arrow left" onclick="prevSlide()">&#10094;</button>
+  <button class="arrow right" onclick="nextSlide()">&#10095;</button>
+</div>
+
+<style>
+  .slider {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+  }
+
+  .slides {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+  }
+
+  .slides img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    background: rgba(2, 73, 74, 0.5);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 4px;
+  }
+
+  .arrow.left {
+    left: 10px;
+  }
+
+  .arrow.right {
+    right: 10px;
+  }
+
+  .arrow:hover {
+    background: rgba(0, 0, 0, 0.8);
+  }
+</style>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.getElementById("slides");
+  const totalSlides = slides.children.length;
+
+  function showSlide(index) {
+    currentSlide = (index + totalSlides) % totalSlides;
+    slides.style.transform = translateX(-${currentSlide * 100}%);
+  }
+
+  function nextSlide() {
+    showSlide(currentSlide + 1);
+  }
+
+  function prevSlide() {
+    showSlide(currentSlide - 1);
+  }
+</script>
+
+  
+
+  
+
+  <div id="home" class="section active">
+    <div class="hero">
+      <h2>Welcome to Goa Green</h2>
+      <p>Tourism is booming, but at what cost? Let’s explore the impact and find sustainable solutions.</p>
+    </div>
+  </div>
+
+  <div id="problems" class="section">
+    <h2 class="section-title">Problems of Tourism in Goa</h2>
+    <ul class="problems-list">
+      <li><strong>Environmental Degradation:</strong> Beach erosion, deforestation, and pollution of water bodies.</li>
+      <li><strong>Waste Management:</strong> Overflowing garbage, especially plastics during peak seasons.</li>
+      <li><strong>Water Scarcity:</strong> Hotels consume excessive water, leading to shortages in villages.</li>
+      <li><strong>Overcrowding:</strong> Strain on roads, housing, and public infrastructure.</li>
+      <li><strong>Biodiversity Threat:</strong> Disturbance to turtles, marine life, and natural habitats.</li>
+      <li><strong>Cultural Dilution:</strong> Western party culture affecting local traditions and values.</li>
+      <li><strong>Unequal Profits:</strong> Big corporations profit more than local communities.</li>
+    </ul>
+  </div>
+
+  <div id="caseStudies" class="section">
+    <h2 class="section-title">Case Studies in Goa</h2>
+    <ul class="case-studies">
+      <li><strong>Ecotourism in Chorao Island:</strong> The Salim Ali Bird Sanctuary has become a model for controlled tourism with eco-boats, limited visitors, and bird conservation.</li>
+      <li><strong>Beach Clean-Up Initiatives:</strong> Villagers and local NGOs in Palolem and Arambol regularly organize clean-up drives, involving tourists as volunteers.</li>
+      <li><strong>Solar Resorts in Agonda:</strong> Several eco-resorts in Agonda use solar power, rainwater harvesting, and promote local employment.</li>
+      <li><strong>Waste Segregation in Panaji:</strong> Panaji city adopted a door-to-door waste segregation model supported by local tourism businesses and residents.</li>
+    </ul>
+  </div>
+
+  <div id="contact" class="section">
+    <h2 class="section-title">Contact Us</h2>
+    <form id="contactForm">
+      <label>Name: <input type="text" id="name" required></label>
+      <label>Email: <input type="email" id="email" required></label>
+      <label>Message: <textarea id="message" required></textarea></label>
+      <button type="submit">Send</button>
+      <p id="responseMsg"></p>
+    </form>
+  </div>
+
+  <section style="background: #e8f5e9; padding: 3rem 1rem;">
+    <h2 class="section-title">What People Say</h2>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; max-width: 1200px; margin: auto;">
+      <div style="flex: 1 1 250px; background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <p>“I loved how clean and peaceful the beaches were in South Goa. Eco-resorts here truly care about the planet!”</p>
+        <p style="font-weight: bold; margin-top: 1rem;">– Aditi, Tourist from Mumbai</p>
+      </div>
+      <div style="flex: 1 1 250px; background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <p>“Our village started earning more from sustainable homestays. It's great to see tourism support locals.”</p>
+        <p style="font-weight: bold; margin-top: 1rem;">– Ramesh, Local Host</p>
+      </div>
+      <div style="flex: 1 1 250px; background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <p>“Volunteering for a beach clean-up in Goa was the highlight of my trip. It felt amazing giving back.”</p>
+        <p style="font-weight: bold; margin-top: 1rem;">– Emma, Backpacker from Germany</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Goa Green Tourism</p>
+    <div class="social-icons">
+      <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const responseMsg = document.getElementById("responseMsg");
+
+      if (name && email && message) {
+        responseMsg.textContent = "Thanks for contacting us, " + name + "!";
+        responseMsg.style.color = "lightgreen";
+        this.reset();
+      } else {
+        responseMsg.textContent = "Please fill in all fields.";
+        responseMsg.style.color = "red";
+      }
+    });
+  </script>
+</body>
+</html>
